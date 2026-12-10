@@ -1,0 +1,28 @@
+# Kibana configuration. Replace the internal endpoint and certificate path
+# according to the target ELK VM. Never commit the service account token.
+logging:
+  appenders:
+    file:
+      type: file
+      fileName: /var/log/kibana/kibana.log
+      layout:
+        type: json
+  root:
+    appenders:
+      - default
+      - file
+
+pid.file: /run/kibana/kibana.pid
+
+elasticsearch.hosts: ["https://<ELASTICSEARCH_HOST>:9200"]
+elasticsearch.serviceAccountToken: "${KIBANA_SERVICE_ACCOUNT_TOKEN}"
+elasticsearch.ssl.certificateAuthorities: ["/var/lib/kibana/<ELASTICSEARCH_CA_CERTIFICATE>"]
+
+xpack.fleet.outputs:
+  - id: fleet-default-output
+    name: default
+    is_default: true
+    is_default_monitoring: true
+    type: elasticsearch
+    hosts: ["https://<ELASTICSEARCH_HOST>:9200"]
+    ca_trusted_fingerprint: "<CA_TRUSTED_FINGERPRINT>"
