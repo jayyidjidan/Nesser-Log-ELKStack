@@ -231,6 +231,7 @@ The inspected Logstash JVM heap was configured with:
 Additional active JVM options retained in the repository are `-Djava.awt.headless=true`, `-Dfile.encoding=UTF-8`, `-XX:+HeapDumpOnOutOfMemoryError`, and `-Djava.security.egd=file:/dev/urandom`.
 
 ### 4. Kibana
+<img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/f2f7c461-2c6f-44da-8417-a01553777655" />
 
 File: `kibana/kibana.yml`
 
