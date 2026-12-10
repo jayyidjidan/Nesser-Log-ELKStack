@@ -1,0 +1,8 @@
+# JVM heap configuration for Logstash
+-Xms1g
+-Xmx1g
+
+-Djava.awt.headless=true
+-Dfile.encoding=UTF-8
+-XX:+HeapDumpOnOutOfMemoryError
+-Djava.security.egd=file:/dev/urandom
