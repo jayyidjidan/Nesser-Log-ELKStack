@@ -1,0 +1,3 @@
+# Logstash local data and log directories.
+path.data: /var/lib/logstash
+path.logs: /var/log/logstash
