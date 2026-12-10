@@ -1,0 +1,21 @@
+# Secrets and local runtime data
+.env
+*.keystore
+*.p12
+*.key
+*.crt
+*.pem
+*.enc
+*.lock
+
+# Runtime logs and generated data
+*.log
+*.ndjson
+data/
+logs/
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
