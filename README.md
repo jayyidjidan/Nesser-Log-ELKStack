@@ -81,6 +81,9 @@ The Agent status showed `Fleet: STOPPED — Not enrolled into Fleet` and `elasti
 .
 ├── README.md
 ├── .gitignore
+├── application/
+│   ├── logger.ts
+│   └── http-logging-middleware.ts
 ├── elastic-agent/
 │   └── elastic-agent.yml
 ├── elasticsearch/
@@ -98,11 +101,31 @@ The Agent status showed `Fleet: STOPPED — Not enrolled into Fleet` and `elasti
 
 Only project-relevant configuration examples are included. Vendor reference files, unused sample pipelines, backups, runtime logs, generated data, keystores, private keys, and certificates are intentionally excluded.
 
-## Application Logging
+## Application-to-ELK Configuration
 
-The application source lives in the [Nesser-Hotel-Booking repository](https://github.com/jayyidjidan/Nesser-Hotel-Booking).
+The application source of truth remains in the [Nesser-Hotel-Booking repository](https://github.com/jayyidjidan/Nesser-Hotel-Booking). The `application/` directory in this repository contains the relevant logging integration files copied as reference for this ELK project:
 
-The Express server in `server.ts` adds HTTP request instrumentation. It generates a request ID, returns it in the `X-Request-ID` response header, records request duration, and emits structured events when a request finishes or is aborted.
+- `application/logger.ts` — structured application logger. It creates the `logs/` directory, writes one JSON object per line to `logs/nesser.log`, and also prints events to the console.
+- `application/http-logging-middleware.ts` — HTTP request instrumentation extracted from the application's `server.ts`. It generates a request ID, returns it in the `X-Request-ID` response header, records request duration, and emits structured events when a request finishes or is aborted.
+
+In the actual application repository, `server.ts` imports the logger from `src/server/utils/logger.ts`. The logger is the part that writes the file; Elastic Agent does not receive data directly from the Express process. Instead, the Agent monitors that file and ships new log events to Logstash.
+
+### Application logging configuration
+
+The logger uses these values:
+
+| Setting | Value | Purpose |
+|---|---|---|
+| Service name | `nesser-hotel-booking` | Identifies the application in each log event. |
+| Log directory | `logs` under the application working directory | Stores application log files. |
+| Log filename | `nesser.log` | File monitored by Elastic Agent. |
+| Encoding | UTF-8 | Writes log lines as UTF-8 without BOM. |
+| Format | JSON Lines | One structured JSON event per line. |
+| Levels | `INFO`, `WARN`, `ERROR`, `DEBUG` | Categorizes event severity. |
+
+Each event includes a timestamp, level, service name, message, and optional metadata. The HTTP middleware adds fields such as `module`, `event`, `request_id`, `http_method`, `http_path`, `http_status_code`, and `response_time_ms`.
+
+The monitored file path on the Windows machine is configured in `elastic-agent/elastic-agent.yml`. Keep that path aligned with the application's actual `logs/nesser.log` location.
 
 Examples of event names observed in the application logging design include:
 
