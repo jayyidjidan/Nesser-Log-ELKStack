@@ -1,0 +1,4 @@
+# JVM heap configuration
+# The inspected configuration used a fixed 2 GiB heap.
+-Xms2g
+-Xmx2g
