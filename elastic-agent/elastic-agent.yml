@@ -1,0 +1,22 @@
+# Elastic Agent 9.5.7 - standalone configuration for Nesser Hotel Booking.
+# Replace the host address with your Logstash endpoint before deployment.
+# This file contains no Fleet enrollment token or secret.
+
+outputs:
+  default:
+    type: logstash
+    hosts: ["<LOGSTASH_HOST>:5044"]
+
+inputs:
+  - id: nesser-auth-logs
+    type: filestream
+    data_stream:
+      namespace: lab
+    use_output: default
+    streams:
+      - id: nesser-auth-filestream
+        data_stream:
+          dataset: nesser.auth
+          type: logs
+        paths:
+          - 'C:\Users\<WINDOWS_USER>\Nesser-Hotel-Booking\logs\nesser.log'
